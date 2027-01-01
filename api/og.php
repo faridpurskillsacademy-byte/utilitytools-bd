@@ -75,8 +75,8 @@ $siteName = 'Utility Tools BD';
 $domain = 'https://utilitytools.bd';
 $defaultImage = $domain . '/og-image.png';
 
-$pageTitle = $siteName . ' - 140+ Free Online Calculators & Tools';
-$pageDesc = 'Access 140+ free online calculators, design utilities, and productivity tools. Fast, accurate, and privacy-focused.';
+$pageTitle = $siteName . ' - 165+ Free Online Calculators & Tools';
+$pageDesc = 'Access 165+ free online calculators, design utilities, and productivity tools. Fast, accurate, and privacy-focused.';
 $canonicalUrl = $domain . '/';
 
 if ($type === 'tool' && !empty($slug)) {
