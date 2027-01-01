@@ -1,0 +1,53 @@
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+	RewriteBase /
+
+	# 1. Force HTTPS
+	RewriteCond %{HTTPS} off
+	RewriteRule ^(.*)$ https://utilitytools.bd/$1 [R=301,L]
+
+	# 2. Force non-WWW (canonical hostname)
+	RewriteCond %{HTTP_HOST} ^www\.utilitytools\.bd$ [NC]
+	RewriteRule ^(.*)$ https://utilitytools.bd/$1 [R=301,L]
+
+	# 3. Strip trailing slashes on non-directory URLs (e.g. /tool/qr-code-generator/ -> /tool/qr-code-generator)
+	RewriteCond %{REQUEST_FILENAME} !-d
+	RewriteCond %{THE_REQUEST} \s/+(.+?)/+[?\s]
+	RewriteRule ^(.+?)/$ https://utilitytools.bd/$1 [R=301,L]
+
+	# 4. Route sitemap.xml to dynamic PHP generator with auto-sync and application/xml header
+	RewriteRule ^sitemap\.xml$ api/sitemap.php [L]
+
+	# 5. Allow direct access to the PHP API
+	RewriteCond %{REQUEST_URI} ^/api/ [NC]
+	RewriteRule ^ - [L]
+
+	# 5b. New static Bangla tools (30) + hub — serve real HTML before SPA/crawler routing
+	RewriteRule ^tool/(zakat-calculator|vat-calculator|discount-calculator|fdr-dps-calculator|gold-bhori-converter|land-unit-converter|ssc-hsc-gpa-calculator|electricity-bill-calculator|mobile-operator-finder|hash-generator|uuid-generator|unix-timestamp-converter|jwt-decoder|regex-tester|text-diff-checker|number-to-words|lakh-crore-converter|utm-link-builder|robots-txt-generator|color-contrast-checker|image-resizer-compressor|stopwatch-timer|sms-character-counter|working-days-calculator|sleep-calculator|water-intake-calculator|average-calculator|lcm-gcf-calculator|number-base-converter|roman-numeral-converter|new-tools)/?$ tool/$1.html [L]
+
+	# 6. Route search crawlers (Google, Bing, etc.) and social media preview bots to dynamic meta/canonical handler
+	RewriteCond %{HTTP_USER_AGENT} (Googlebot|Google-InspectionTool|Mediapartners-Google|bingbot|DuckDuckBot|YandexBot|facebookexternalhit|WhatsApp|Twitterbot|LinkedInBot|TelegramBot|Discordbot|SkypeUriPreview) [NC]
+	RewriteRule ^(tool|calculator)/([a-zA-Z0-9_-]+)/?$ api/og.php?type=$1&slug=$2 [L,QSA]
+
+	# 7. All frontend routes go to index.html (SPA routing)
+	RewriteCond %{REQUEST_FILENAME} !-f
+	RewriteCond %{REQUEST_FILENAME} !-d
+	RewriteRule ^ index.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+	# Vary cache by User-Agent so crawler responses are not mixed with browser responses
+	Header append Vary "User-Agent"
+
+	# Never cache XML sitemaps, robots.txt, HTML or PHP pages on CDNs or browsers
+	<FilesMatch "\.(xml|html|htm|php|txt)$">
+		Header always set Cache-Control "no-cache, no-store, must-revalidate, max-age=0"
+		Header always set Pragma "no-cache"
+		Header always set Expires "0"
+	</FilesMatch>
+
+	# Cache static immutable assets with version hashes
+	<If "%{REQUEST_URI} =~ m#^/assets/.*$#">
+		Header set Cache-Control "public, max-age=2592000, immutable"
+	</If>
+</IfModule>
