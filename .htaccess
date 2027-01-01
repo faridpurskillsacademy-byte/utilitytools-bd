@@ -22,6 +22,10 @@
 	RewriteCond %{REQUEST_URI} ^/api/ [NC]
 	RewriteRule ^ - [L]
 
+	# 5a. Static tool pages: if tool/<slug>.html exists, serve it (before SPA)
+	RewriteCond %{DOCUMENT_ROOT}/tool/$1.html -f
+	RewriteRule ^tool/([a-zA-Z0-9_-]+)/?$ tool/$1.html [L]
+
 	# 5b. New static Bangla tools (30) + hub — serve real HTML before SPA/crawler routing
 	RewriteRule ^tool/(zakat-calculator|vat-calculator|discount-calculator|fdr-dps-calculator|gold-bhori-converter|land-unit-converter|ssc-hsc-gpa-calculator|electricity-bill-calculator|mobile-operator-finder|hash-generator|uuid-generator|unix-timestamp-converter|jwt-decoder|regex-tester|text-diff-checker|number-to-words|lakh-crore-converter|utm-link-builder|robots-txt-generator|color-contrast-checker|image-resizer-compressor|stopwatch-timer|sms-character-counter|working-days-calculator|sleep-calculator|water-intake-calculator|average-calculator|lcm-gcf-calculator|number-base-converter|roman-numeral-converter|new-tools)/?$ tool/$1.html [L]
 
