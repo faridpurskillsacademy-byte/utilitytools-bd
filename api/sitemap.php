@@ -91,6 +91,20 @@ $tools = [
   "lcm-gcf-calculator",
   "number-base-converter",
   "roman-numeral-converter",
+  "bijoy-to-unicode-converter",
+  "bangla-typing-keyboard",
+  "passport-photo-maker",
+  "job-photo-signature-resizer",
+  "qr-code-scanner",
+  "barcode-generator",
+  "image-to-pdf-converter",
+  "bangla-date-converter",
+  "hijri-date-converter",
+  "bd-income-tax-calculator",
+  "bkash-charge-calculator",
+  "nagad-charge-calculator",
+  "signature-maker",
+  "eid-countdown",
   "new-tools"
 ];
 $calculators = [
