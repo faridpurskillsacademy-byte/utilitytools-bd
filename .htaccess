@@ -1,17 +1,29 @@
+# Static tools also exist as tool/<slug>/index.html directories.
+# Without this, mod_dir redirects /tool/<slug> -> /tool/<slug>/ while
+# rule 3 strips the slash back -> ERR_TOO_MANY_REDIRECTS loop.
+<IfModule mod_dir.c>
+	DirectorySlash Off
+</IfModule>
+
 <IfModule mod_rewrite.c>
 	RewriteEngine On
 	RewriteBase /
 
-	# 1. Force HTTPS
+	# 1. Force HTTPS (respect proxy header to avoid https loop behind CDN)
 	RewriteCond %{HTTPS} off
+	RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
 	RewriteRule ^(.*)$ https://utilitytools.bd/$1 [R=301,L]
 
 	# 2. Force non-WWW (canonical hostname)
 	RewriteCond %{HTTP_HOST} ^www\.utilitytools\.bd$ [NC]
 	RewriteRule ^(.*)$ https://utilitytools.bd/$1 [R=301,L]
 
-	# 3. Strip trailing slashes on non-directory URLs (e.g. /tool/qr-code-generator/ -> /tool/qr-code-generator)
+	# 3. Strip trailing slashes on non-directory URLs.
+	# Never strip /tool/<slug>/ : those are real directories (index.html
+	# fallback) and stripping + DirectorySlash caused a redirect loop.
+	# Rule 5a below serves both /tool/<slug> and /tool/<slug>/ directly.
 	RewriteCond %{REQUEST_FILENAME} !-d
+	RewriteCond %{REQUEST_URI} !^/tool/[^/]+/?$
 	RewriteCond %{THE_REQUEST} \s/+(.+?)/+[?\s]
 	RewriteRule ^(.+?)/$ https://utilitytools.bd/$1 [R=301,L]
 
