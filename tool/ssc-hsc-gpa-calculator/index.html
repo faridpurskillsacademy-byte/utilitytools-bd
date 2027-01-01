@@ -1,9 +1,57 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <title>SSC HSC GPA Calculator — Utility Tools Bangladesh</title><meta name="description" content="বিষয়ভিত্তিক গ্রেড পয়েন্ট থেকে GPA হিসাব করুন (কমা দিয়ে লিখুন)।">
 <link rel="canonical" href="https://utilitytools.bd/tool/ssc-hsc-gpa-calculator"><style>*{box-sizing:border-box}body{font-family:'Baloo Da 2',system-ui,'Hind Siliguri',sans-serif;margin:0;background:#020617;color:#e2e8f0}header{background:#0f172a;border-bottom:1px solid #1e293b;padding:16px 20px}header a{color:#fff;text-decoration:none;font-weight:700;font-size:18px}main{max-width:860px;margin:0 auto;padding:20px 16px}h1{color:#fff;font-size:32px;margin:10px 0}h2{color:#fff}.card{background:#0f172a;border:1px solid #1e293b;border-radius:14px;padding:18px;margin:14px 0}label{display:block;font-weight:600;margin:12px 0 4px;color:#cbd5e1}input,textarea,select{width:100%;padding:11px;border:1px solid #334155;border-radius:9px;font-size:16px;background:#1e293b;color:#e2e8f0}input:focus,textarea:focus,select:focus{outline:2px solid #6366f1;border-color:#6366f1}button{background:linear-gradient(90deg,#4f46e5,#6366f1);color:#fff;border:0;padding:13px 20px;border-radius:9px;font-size:16px;font-weight:600;cursor:pointer;margin:14px 8px 0 0;width:100%}button:hover{background:#4f46e5}@media(min-width:640px){button{width:auto;min-width:180px}}#out{background:#1e293b;border:1px solid #334155;border-radius:9px;padding:14px;margin-top:14px;white-space:pre-wrap;word-break:break-word;min-height:24px;color:#e2e8f0}footer{text-align:center;color:#9ca3af;padding:24px 20px;font-size:14px;border-top:1px solid #1e293b}footer a{color:#818cf8}canvas{max-width:100%;border:1px solid #334155;border-radius:9px;background:#fff}.rel a{display:inline-block;margin:4px 8px 4px 0;color:#818cf8}table{width:100%;border-collapse:collapse}td,th{border:1px solid #334155;padding:8px;text-align:left;color:#e2e8f0}a{color:#818cf8}p,li{color:#cbd5e1}</style>		<!-- Monetag -->
 		<script src="https://quge5.com/88/tag.min.js" data-zone="330127" async data-cfasync="false"></script>
-	</head><body>
-<header><a href="https://utilitytools.bd/">Utility Tools BD</a></header><main>
+	<style id="ut-hf">
+.ut-header{position:sticky;top:0;z-index:50;width:100%;border-bottom:1px solid #1e293b;background:rgba(2,6,23,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:0}
+.ut-header .ut-wrap{max-width:1280px;margin:0 auto;padding:0 16px}
+@media(min-width:640px){.ut-header .ut-wrap{padding:0 24px}}
+@media(min-width:1024px){.ut-header .ut-wrap{padding:0 32px}}
+.ut-header .ut-bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.ut-logo{display:flex;align-items:center;gap:8px;color:#f8fafc!important;text-decoration:none;font-weight:700;font-size:16px;max-width:200px}
+@media(min-width:640px){.ut-logo{font-size:20px;max-width:none}}
+.ut-logo:hover{opacity:.9}
+.ut-logo .ut-ic{padding:6px;background:rgba(109,93,246,.1);border-radius:8px;display:flex;color:#7c6cf8}
+.ut-logo .ut-ic svg{width:20px;height:20px}
+@media(min-width:640px){.ut-logo .ut-ic svg{width:24px;height:24px}}
+.ut-logo span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.02em}
+.ut-nav{display:none;align-items:center;gap:24px}
+.ut-nav a{color:#94a3b8;text-decoration:none;font-size:14px;font-weight:500;display:flex;align-items:center}
+.ut-nav a:hover{color:#f8fafc}
+.ut-badge{margin-left:6px;padding:2px 6px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#fff;background:#ef4444;border-radius:2px;line-height:1;display:inline-block;box-shadow:0 1px 2px rgba(0,0,0,.2);animation:ut-rotate 3s linear infinite;transform-style:preserve-3d}
+@keyframes ut-rotate{0%{transform:perspective(400px) rotateY(0)}to{transform:perspective(400px) rotateY(360deg)}}
+.ut-right{display:none;align-items:center;gap:12px}
+.ut-lang{display:flex;align-items:center;color:#94a3b8;text-decoration:none;font-size:14px;font-weight:500;padding:8px 12px;border-radius:999px}
+.ut-lang svg{margin-right:8px}
+.ut-lang:hover{color:#f8fafc}
+.ut-burger{display:flex;align-items:center}
+.ut-burger button{width:auto;min-width:0;margin:0;padding:8px;background:none;color:#f8fafc;border-radius:999px;display:flex}
+.ut-burger button:hover{background:#1e293b}
+@media(min-width:768px){.ut-nav{display:flex}.ut-right{display:flex}.ut-burger{display:none}}
+.ut-mobile{display:none;border-top:1px solid #1e293b;background:#020617;padding:12px 16px}
+.ut-mobile.open{display:block}
+.ut-mobile a{display:block;padding:10px 12px;color:#f8fafc;text-decoration:none;font-size:14px;border-radius:6px}
+.ut-mobile a:hover{background:#1e293b}
+.ut-footer{background:#1e293b;border-top:1px solid #1e293b;text-align:left;color:#94a3b8;padding:0;font-size:14px;margin-top:auto}
+.ut-footer .ut-wrap{max-width:1280px;margin:0 auto;padding:64px 16px}
+@media(min-width:640px){.ut-footer .ut-wrap{padding:64px 24px}}
+@media(min-width:1024px){.ut-footer .ut-wrap{padding:64px 32px}}
+.ut-fgrid{display:grid;grid-template-columns:1fr;gap:48px}
+@media(min-width:768px){.ut-fgrid{grid-template-columns:repeat(4,1fr)}.ut-fbrand{grid-column:span 2}}
+.ut-fbrand .ut-flogo{display:flex;align-items:center;gap:8px;margin-bottom:16px;color:#7c6cf8}
+.ut-fbrand .ut-flogo span{color:#f8fafc;font-weight:600;font-size:18px}
+.ut-fbrand p{color:#94a3b8;font-size:14px;line-height:1.6;max-width:448px;margin:0}
+.ut-fcol>span{display:block;color:#f8fafc;font-weight:600;font-size:16px;margin-bottom:16px}
+.ut-fcol nav{display:flex;flex-direction:column;gap:12px}
+.ut-fcol a{color:#94a3b8;text-decoration:none;font-size:14px}
+.ut-fcol a:hover{color:#7c6cf8}
+.ut-fbottom{border-top:1px solid #334155;margin-top:48px;padding-top:32px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:16px}
+@media(min-width:768px){.ut-fbottom{flex-direction:row}}
+.ut-fbottom p{color:#94a3b8;font-size:14px;margin:0;text-align:center}
+.ut-ads{font-size:12px!important;color:#94a3b8}
+.ut-ads a{color:#818cf8}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400;500;600;700&display=swap" rel="stylesheet"></head><body>
+<header class="ut-header"><div class="ut-wrap"><div class="ut-bar"><a class="ut-logo" href="/"><span class="ut-ic"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></span><span>Utility Tools BD</span></a><nav class="ut-nav"><a href="/#financial">Financial</a><a href="/#health">Health</a><a href="/#math">Math</a><a href="/tools">Tools<span class="ut-badge">New</span></a></nav><div class="ut-right"><a class="ut-lang" href="/"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>EN</a></div><div class="ut-burger"><button type="button" aria-label="Menu" onclick="document.getElementById('utMobile').classList.toggle('open')"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button></div></div></div><div class="ut-mobile" id="utMobile"><a href="/#financial">Financial</a><a href="/#health">Health</a><a href="/#math">Math</a><a href="/tools">Tools</a><a href="/about">About Us</a><a href="/contact">Contact Us</a><a href="/sitemap">Sitemap</a></div></header><main>
 <h1>SSC/HSC GPA ক্যালকুলেটর</h1><p>বিষয়ভিত্তিক গ্রেড পয়েন্ট থেকে GPA হিসাব করুন (কমা দিয়ে লিখুন)।</p><div class="card"><label>গ্রেড পয়েন্টসমূহ</label><input id="g" type="text" placeholder="5, 4.5, 4, 5"><button onclick="run()">হিসাব করুন</button><div id="out" aria-live="polite"></div></div>
 <div class="card"><h2>কীভাবে ব্যবহার করবেন</h2><p>উপরে তথ্য দিন, বাটনে ক্লিক করুন — ফলাফল সাথে সাথে দেখাবে। সব হিসাব আপনার ব্রাউজারেই হয়।</p></div>
-</main><footer>© Utility Tools Bangladesh — ফ্রি অনলাইন টুলস<br><small>এই সাইটে তৃতীয় পক্ষের বিজ্ঞাপন দেখানো হয়, যা কুকি ব্যবহার করতে পারে। বিস্তারিত: <a href="https://utilitytools.bd/privacy">Privacy Policy</a></small></footer><script>const v=id=>parseFloat(document.getElementById(id).value)||0,t=id=>document.getElementById(id).value,o=s=>document.getElementById('out').textContent=s;function run(){let a=t('g').split(',').map(Number).filter(x=>!isNaN(x));o(a.length?'GPA: '+(a.reduce((x,y)=>x+y,0)/a.length).toFixed(2)+' ('+a.length+' বিষয়)':'সঠিক সংখ্যা দিন')}</script></body></html>
+</main><footer class="ut-footer"><div class="ut-wrap"><div class="ut-fgrid"><div class="ut-fbrand"><div class="ut-flogo"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg><span>Utility Tools BD</span></div><p>Your all-in-one calculator hub with 120+ free tools for financial, health, math, and everyday calculations. Fast, accurate, and privacy-focused.</p></div><div class="ut-fcol"><span>Company</span><nav><a href="/about">About Us</a><a href="/contact">Contact Us</a><a href="/sitemap">Sitemap</a></nav></div><div class="ut-fcol"><span>Legal</span><nav><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a></nav></div></div><div class="ut-fbottom"><p>© <span class="ut-year">2027</span> Utility Tools BD. All rights reserved.</p><p class="ut-ads">এই সাইটে তৃতীয় পক্ষের বিজ্ঞাপন দেখানো হয়, যা কুকি ব্যবহার করতে পারে। বিস্তারিত: <a href="/privacy">Privacy Policy</a></p></div></div><script>document.querySelectorAll('.ut-year').forEach(function(e){e.textContent=new Date().getFullYear()})</script></footer><script>const v=id=>parseFloat(document.getElementById(id).value)||0,t=id=>document.getElementById(id).value,o=s=>document.getElementById('out').textContent=s;function run(){let a=t('g').split(',').map(Number).filter(x=>!isNaN(x));o(a.length?'GPA: '+(a.reduce((x,y)=>x+y,0)/a.length).toFixed(2)+' ('+a.length+' বিষয়)':'সঠিক সংখ্যা দিন')}</script></body></html>
